@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Bubble Chart — Live Market Cap Visualization</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>&#x25CB; Crypto Bubble Chart</h1>
+    <p class="subtitle">Top 100 coins — bubble size = market cap &bull; color = performance</p>
+  </header>
+
+  <div class="controls">
+    <div class="filter-group">
+      <label>Color by:</label>
+      <button class="btn active" data-metric="price_change_percentage_24h">24h</button>
+      <button class="btn" data-metric="price_change_percentage_7d_in_currency">7d</button>
+    </div>
+    <div class="search-group">
+      <input type="text" id="search" placeholder="Search coin..." autocomplete="off">
+    </div>
+    <div class="stats-group">
+      <span id="market-total"></span>
+    </div>
+    <div class="refresh-group">
+      <span id="last-update">Loading...</span>
+      <button class="btn" id="refresh-btn">&#x21BA; Refresh</button>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="bubble-canvas"></canvas>
+    <div id="tooltip" class="tooltip hidden"></div>
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Fetching live market data...</p>
+    </div>
+  </div>
+
+  <div id="coin-panel" class="coin-panel hidden">
+    <button class="close-btn" id="close-panel">&#x2715;</button>
+    <div id="panel-content"></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-bar">
+      <span class="leg-label">-10%+</span>
+      <div class="gradient-bar"></div>
+      <span class="leg-label">+10%+</span>
+    </div>
+    <div class="legend-size">
+      <span class="leg-circle small"></span>
+      <span class="leg-circle med"></span>
+      <span class="leg-circle large"></span>
+      <span class="leg-label">Market Cap</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

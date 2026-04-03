@@ -1,5 +1,10 @@
 # Crypto Bubble Chart
 
+## Live Demo
+
+**[https://ad-crypto-bubble-chart-177513339835.vercel.app](https://ad-crypto-bubble-chart-177513339835.vercel.app)**
+
+
 Interactive force-directed bubble visualization of the top 100 cryptocurrencies by market cap.
 
 ## Features
